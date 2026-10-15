@@ -141,7 +141,19 @@ db_status() {
 
                 if (stat != "Closed") {
                     open_count++
-                    print "  - ID " $1 ": status is [" stat "]"
+
+                    # Extract everything between the first space and ".fmp12"
+                    if (match($0, /[[:space:]]+(.*?)\.fmp12/, m)) {
+                        # Works in GNU awk (gawk) with capture groups
+                        name = m[1]
+                    } else {
+                        # Fallback for standard POSIX/BSD awk
+                        start = match($0, /[[:space:]]+[^[:space:]]/) + RLENGTH - 1
+                        end = index($0, ".fmp12")
+                        name = substr($0, start, end - start)
+                    }
+
+                    print name ": status is [" stat "]"
                 }
             }
             END {
