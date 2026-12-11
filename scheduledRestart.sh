@@ -6,7 +6,7 @@
 # systemd-run \
 #   --unit="scheduled-restart" \
 #   --on-calendar="YYYY-MM-DD HH:mm:ss" \
-#   --collect
+#   --collect \
 #   /bin/bash -c \
 #   "curl -fsSL https://raw.githubusercontent.com/Codence-Developers/filemakerLinux/main/scheduledRestart.sh | \
 #   bash -s -- -u \"$FMS_USER\" -p \"$FMS_PASS\""
