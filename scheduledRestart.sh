@@ -5,7 +5,7 @@
 # Can be called to schedule a restart at a specified time (ensure --on-calendar is updated with wanted datetime) using:
 # systemd-run \
 #   --unit="scheduled-restart" \
-#   --on-calendar="YYYY-DD-MM HH:mm:ss" \
+#   --on-calendar="YYYY-MM-DD HH:mm:ss" \
 #   --collect
 #   /bin/bash -c \
 #   "curl -fsSL https://raw.githubusercontent.com/Codence-Developers/filemakerLinux/main/scheduledRestart.sh | \
