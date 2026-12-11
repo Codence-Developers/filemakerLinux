@@ -191,13 +191,6 @@ echo "Stopping FileMaker Server service..."
 db_status
 systemctl stop fmshelper 2>/dev/null || true
 
-# Get and install package updates.
-# DEBIAN_FRONTEND=noninteractive; don't display interactive menus
-# NEEDRESTART_MODE=a; automatically restart services
-# Configuration file conflicts:
-#   Dpkg::Options::="--force-confdef"; default option when there are no local changes.
-#   Dpkg::Options::="--force-confold"; keep the old configuration when there are local changes.
-
 apt-get update
 
 DEBIAN_FRONTEND=noninteractive \
@@ -206,4 +199,5 @@ apt-get upgrade -y \
   -o Dpkg::Options::="--force-confdef" \
   -o Dpkg::Options::="--force-confold"
 
-reboot now
+shutdown -r +1
+exit 0
